@@ -1,0 +1,6 @@
+@SistemaManejoEmpleados.Api_HostAddress = http://localhost:5072
+
+GET {{SistemaManejoEmpleados.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

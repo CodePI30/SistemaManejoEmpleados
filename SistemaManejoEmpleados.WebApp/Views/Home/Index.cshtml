@@ -1,0 +1,250 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/index.css" />
+}
+
+<!-- =================== HERO =================== -->
+<section class="hero py-5 fade-in">
+    <div class="container">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-7">
+                <h1 class="display-5 fw-bold">
+                    Gestiona tu talento con <span class="text-primary">Employx</span>
+                </h1>
+
+                <p class="lead text-muted">
+                    Soluciones sencillas y seguras para el manejo de usuarios, empleados, departamentos y cargos.
+                    Ahorra tiempo, mejora procesos y toma decisiones basadas en información real.
+                </p>
+
+                <div class="mt-4">
+                    <a asp-controller="Empleados" asp-action="Index" class="btn btn-primary btn-lg me-2">
+                        <i class="bi bi-people-fill me-1"></i> Ver Empleados
+                    </a>
+
+                    <a asp-controller="Usuario" asp-action="Index" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-person-badge me-1"></i> Usuarios
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5 text-center">
+                <img src="~/Resources/Images/10757566_4563773.svg"
+                     alt="Employees Illustration"
+                     class="img-fluid hero-img floating" />
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ============= MODULOS RÁPIDOS ============= -->
+<section class="py-5 fade-in">
+    <div class="container">
+        <div class="row align-items-center g-4">
+
+            <!-- IMAGEN SVG IZQUIERDA -->
+            <div class="col-md-6 d-flex justify-content-center">
+                <img src="~/Resources/Images/12063449_4887408.svg"
+                     alt="Ilustración módulos"
+                     class="modules-svg img-fluid">
+            </div>
+
+            <!-- TARJETA MÓDULOS -->
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 hover-card p-2">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3 d-flex align-items-center">
+                            <i class="bi bi-lightning-charge-fill text-primary me-2"></i>
+                            Acceso rápido a módulos
+                        </h5>
+
+                        <div class="list-group list-group-flush">
+                            <a asp-controller="Usuario" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                                <i class="bi bi-person-fill me-2 text-primary"></i> Usuarios
+                            </a>
+
+                            <a asp-controller="Empleados" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                                <i class="bi bi-briefcase-fill me-2 text-primary"></i> Empleados
+                            </a>
+
+                            <a asp-controller="Departamentos" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                                <i class="bi bi-building me-2 text-primary"></i> Departamentos
+                            </a>
+
+                            <a asp-controller="Cargos" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                                <i class="bi bi-card-list me-2 text-primary"></i> Cargos
+                            </a>
+                        </div>
+
+                        <p class="small text-muted mt-3">
+                            Gestiona, crea, edita y genera reportes fácilmente desde cada módulo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =================== SOBRE EMPLOYX =================== -->
+<section id="sobre-nosotros" class="about-us py-5 fade-in">
+    <div class="container">
+        <div class="row gy-4 align-items-center">
+
+            <div class="col-md-6">
+                <h2>Sobre <span class="text-primary">Employx</span></h2>
+
+                <p class="text-muted">
+                    Employx nace con la misión de facilitar la administración de recursos humanos para pymes y
+                    organizaciones en crecimiento.
+                </p>
+
+                <ul class="text-muted">
+                    <li><i class="bi bi-check-lg text-primary"></i> Simplificación de procesos administrativos</li>
+                    <li><i class="bi bi-check-lg text-primary"></i> Gestión segura de datos</li>
+                    <li><i class="bi bi-check-lg text-primary"></i> Reportes para mejores decisiones</li>
+                </ul>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0 hover-card">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-eye-fill text-primary"></i> Nuestra visión</h5>
+
+                        <p class="card-text text-muted">
+                            Ser la plataforma preferida por empresas que buscan llevar su gestión de personas
+                            al siguiente nivel mediante tecnología simple y confiable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =================== CASOS DE ÉXITO (CAROUSEL MEJORADO) =================== -->
+<section id="casos" class="successes-section py-5 fade-in">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Texto lateral -->
+            <div class="col-md-6 mb-4 mb-md-0">
+                <h3 class="fw-bold mb-3 text-primary">Mira cómo nuestros clientes<br> están transformando su gestión</h3>
+                <p class="text-muted">
+                    Historias reales de empresas que optimizaron sus procesos, redujeron tiempos
+                    y digitalizaron sus flujos de trabajo con nuestra plataforma.
+                </p>
+            </div>
+
+            <!-- Carousel -->
+            <div class="col-md-6">
+                <div id="successCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+                    <div class="carousel-inner fixed-carousel">
+
+                        <div class="carousel-item active">
+                            <div class="success-card shadow-sm border-0 p-4 mx-auto">
+                                <h5 class="fw-bold">
+                                    <i class="bi bi-building-fill-up text-primary me-2"></i>Empresa Alfa
+                                </h5>
+                                <p class="text-muted mt-2">
+                                    Redujimos un 40% el tiempo en procesos de contratación mediante automatización inteligente.
+                                </p>
+                                <p class="small text-secondary">Retail • 120 empleados</p>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="success-card shadow-sm border-0 p-4 mx-auto">
+                                <h5 class="fw-bold">
+                                    <i class="bi bi-people-fill text-primary me-2"></i>Consultora Beta
+                                </h5>
+                                <p class="text-muted mt-2">
+                                    Implementación rápida y segura de perfiles y permisos para equipos remotos.
+                                </p>
+                                <p class="small text-secondary">Servicios • 45 empleados</p>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="success-card shadow-sm border-0 p-4 mx-auto">
+                                <h5 class="fw-bold">
+                                    <i class="bi bi-truck text-primary me-2"></i>Logística Gamma
+                                </h5>
+                                <p class="text-muted mt-2">
+                                    Mejoras en clasificación de cargos y reportes para planificación interna.
+                                </p>
+                                <p class="small text-secondary">Logística • 220 empleados</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-indicators mt-3">
+                        <button type="button" data-bs-target="#successCarousel" data-bs-slide-to="0" class="active"></button>
+                        <button type="button" data-bs-target="#successCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#successCarousel" data-bs-slide-to="2"></button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =================== CONTACTO =================== -->
+<section id="contacto" class="contact-us py-5 fade-in">
+    <div class="container">
+        <h3><i class="bi bi-envelope-fill text-primary"></i> Contacto</h3>
+        <p class="text-muted">¿Quieres una demo o soporte? Escríbenos y te contactamos.</p>
+
+        <div class="row">
+            <div class="col-lg-6">
+                <form method="post" asp-controller="Home" asp-action="Contact">
+                    <div class="mb-3">
+                        <label for="inputName" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="inputName" name="Name" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="inputEmail" class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" id="inputEmail" name="Email" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="inputMessage" class="form-label">Mensaje</label>
+                        <textarea class="form-control" id="inputMessage" name="Message" rows="4" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send-fill me-1"></i> Enviar mensaje
+                    </button>
+                </form>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card shadow-sm border-0 hover-card">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="bi bi-geo-alt-fill text-primary"></i> Datos de contacto
+                        </h5>
+                        <p class="mb-1 text-muted">Correo: contacto@employx.local</p>
+                        <p class="mb-1 text-muted">Teléfono: +1 (809) 555-0123</p>
+                        <p class="small text-muted">Av. Principal 123, Santo Domingo</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

@@ -1,0 +1,90 @@
+﻿@{
+    var appName = "Employx - Sistema de Manejo de Empleados";
+    var title = ViewData["Title"] ?? "Inicio";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title - @appName</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SistemaManejoEmpleados.WebApp.styles.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body class="d-flex flex-column min-vh-100 bg-white text-body">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo-employx.svg" alt="Employx" style="height:40px; margin-right:10px;" onerror="this.style.display='none'" />
+                    <div>
+                        <div class="brand-title">Employx</div>
+                        <small class="text-muted brand-sub">Gestión inteligente de talento</small>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Inicio</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#sobre-nosotros">Sobre Nosotros</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#casos">Casos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contacto">Contacto</a>
+                        </li>
+
+                        <li class="nav-item dropdown ms-2">
+                            <a class="nav-link dropdown-toggle btn btn-outline-primary py-1" href="#" id="modulesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Módulos
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="modulesDropdown">
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Usuarios" asp-action="Index">Usuarios</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Empleados" asp-action="Index">Empleados</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Departamentos" asp-action="Index">Departamentos</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Cargos" asp-action="Index">Cargos</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="flex-fill py-4">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="footer bg-white border-top mt-5">
+        <div class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <strong>Employx</strong>
+                <small class="ms-3 text-muted">© @DateTime.Now.Year - Sistema de Manejo de Empleados</small>
+            </div>
+            <div class="text-sm text-muted mt-2 mt-md-0">
+                <a asp-area="" asp-controller="Home" asp-action="Privacy" class="link-muted">Política de privacidad</a>
+                <span class="mx-2">·</span>
+                <a href="#" class="link-muted">Términos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

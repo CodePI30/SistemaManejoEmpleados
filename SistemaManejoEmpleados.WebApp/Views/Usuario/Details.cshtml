@@ -1,0 +1,58 @@
+﻿@model SistemaManejoEmpleados.Domain.Models.Usuario
+@{
+    ViewData["Title"] = "Detalle Usuario";
+}
+
+<section class="py-4">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold text-primary"><i class="bi bi-person-lines-fill me-2"></i> Detalle Usuario</h3>
+            <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+        </div>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-@ViewBag.MessageType">@ViewBag.Message</div>
+        }
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="row gx-4 gy-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted small fw-bold mb-1">Nombre</h6>
+                        <p class="fs-5">@Model.Nombre</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted small fw-bold mb-1">Apellido</h6>
+                        <p class="fs-5">@Model.Apellido</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted small fw-bold mb-1">Correo</h6>
+                        <p class="fs-5">@Model.Correo</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted small fw-bold mb-1">Rol</h6>
+                        <p class="fs-5">@Model.Rol</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted small fw-bold mb-1">Estado</h6>
+                        <p class="fs-5">@(Model.Estado ? "Activo" : "Inactivo")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted small fw-bold mb-1">Fecha Creación</h6>
+                        <p class="fs-5">@Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-muted small fw-bold mb-1">Último Acceso</h6>
+                        <p class="fs-5">@Model.UltimoAcceso?.ToString("dd/MM/yyyy HH:mm") ?? "Nunca"</p>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-4">
+                    <a asp-action="Edit" asp-route-id="@Model.UsuarioID" class="btn btn-warning me-2">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@Model.UsuarioID" class="btn btn-danger">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,53 @@
+﻿@model SistemaManejoEmpleados.Domain.Models.Empleados
+@{
+    ViewData["Title"] = "Eliminar Empleado";
+
+    // IMPORTANTE: Se castea para evitar el error CS1977
+    var cargos = ViewBag.Cargos as List<SistemaManejoEmpleados.Domain.Models.Cargos>;
+}
+
+<section class="py-4">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold text-danger"><i class="bi bi-trash3-fill me-2"></i> Eliminar Empleado</h3>
+            <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left-circle me-1"></i> Volver</a>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <div class="alert alert-warning d-flex align-items-center">
+                    <i class="bi bi-exclamation-triangle-fill fs-4 me-3"></i>
+                    <div>
+                        <strong>Atención:</strong> Esta acción eliminará el registro de forma permanente.
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6 class="text-muted small fw-bold mb-1">Nombre</h6>
+                        <p class="fs-5">@Model.Nombre</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h6 class="text-muted small fw-bold mb-1">Cargo</h6>
+                        <p class="fs-5">
+                            @cargos?.FirstOrDefault(c => c.CargoID == Model.CargoID)?.Nombre
+                        </p>
+                    </div>
+                </div>
+
+                <form asp-action="DeleteConfirmed" method="post" class="d-flex justify-content-end mt-4">
+                    <input type="hidden" asp-for="EmpleadoID" />
+                    <button type="submit" class="btn btn-danger me-2"><i class="bi bi-trash-fill me-1"></i> Eliminar</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,161 @@
+﻿@model SistemaManejoEmpleados.Domain.Models.LoginViewModel
+@{
+    Layout = null;
+    var messageType = !string.IsNullOrEmpty(ViewBag.Error as string) ? "danger" : "";
+    var message = ViewBag.Error as string;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        .divider:after,
+        .divider:before {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #eee;
+        }
+
+        .h-custom {
+            height: calc(100% - 73px);
+        }
+
+        @@media (max-width: 450px) {
+            .h-custom {
+                height: 100%;
+            }
+        }
+
+        .loader-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.7);
+            z-index: 1050;
+            justify-content: center;
+            align-items: center;
+        }
+
+         .toast-container {
+             position: fixed;
+             top: 1rem;
+             right: 1rem;
+             z-index: 1060;
+         }
+    </style>
+</head>
+
+<body>
+    <section class="vh-100">
+        <div class="container-fluid h-custom">
+            <div class="row d-flex justify-content-center align-items-center h-100">
+
+                <div class="col-md-9 col-lg-6 col-xl-5">
+                    <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-login-form/draw2.webp"
+                         class="img-fluid" alt="Login image">
+                </div>
+
+                <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
+
+                    <form id="loginForm" asp-action="Login" method="post">
+
+                        <div class="divider d-flex align-items-center my-4">
+                            <p class="text-center fw-bold mx-3 mb-0">Iniciar Sesión</p>
+                        </div>
+
+                        <div class="form-outline mb-4">
+                            <input asp-for="Correo" type="email" class="form-control form-control-lg"
+                                   placeholder="Ingresa tu correo" />
+                            <label class="form-label">Correo</label>
+                        </div>
+
+                        <div class="form-outline mb-3">
+                            <input asp-for="Clave" type="password" class="form-control form-control-lg"
+                                   placeholder="Ingresa tu contraseña" />
+                            <label class="form-label">Contraseña</label>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input me-2" type="checkbox" id="rememberMe" />
+                                <label class="form-check-label" for="rememberMe">Recordarme</label>
+                            </div>
+                            <a href="#!" class="text-body">¿Olvidaste tu contraseña?</a>
+                        </div>
+
+                        <div class="text-center text-lg-start mt-4 pt-2">
+                            <button type="submit" class="btn btn-primary btn-lg" style="padding-left: 2.5rem; padding-right: 2.5rem;">
+                                <span id="btnText">Login</span>
+                                <div id="btnLoader" class="spinner-border spinner-border-sm text-light ms-2" role="status" style="display:none;"></div>
+                            </button>
+
+                            <p class="small fw-bold mt-2 pt-1 mb-0">
+                                ¿No tienes cuenta?
+                                <a href="@Url.Action("Create", "Usuario")" class="link-danger">Regístrate</a>
+                            </p>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="loader-overlay" id="loaderOverlay">
+        <div class="spinner-border text-primary" role="status"></div>
+    </div>
+
+    <div class="toast-container">
+        @if (!string.IsNullOrEmpty(message))
+        {
+            <div class="toast align-items-center text-bg-@messageType border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        @message
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        }
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            // Mostrar automáticamente el toast si hay mensaje
+            var toastElList = [].slice.call(document.querySelectorAll('.toast'));
+            toastElList.map(function (toastEl) {
+                var toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+                toast.show();
+            });
+
+            // Loader al enviar formulario
+            const form = document.getElementById('loginForm');
+            const loaderOverlay = document.getElementById('loaderOverlay');
+            const btnLoader = document.getElementById('btnLoader');
+            const btnText = document.getElementById('btnText');
+
+            form.addEventListener('submit', function (e) {
+                if (!form.checkValidity()) {
+                    e.preventDefault();
+                    return;
+                }
+
+                loaderOverlay.style.display = 'flex';
+                btnLoader.style.display = 'inline-block';
+                btnText.textContent = 'Ingresando...';
+            });
+        });
+    </script>
+</body>
+</html>

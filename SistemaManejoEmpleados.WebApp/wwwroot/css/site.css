@@ -1,0 +1,125 @@
+/* --- Colores principales --- */
+:root {
+    --primary-blue: #1b6ec2;
+    --primary-blue-dark: #1861ac;
+    --muted: #6c757d;
+    --bg-light: #f8f9fa;
+}
+
+/* Mantener tus estilos previos */
+a.navbar-brand {
+    white-space: normal;
+    text-align: left;
+    word-break: break-all;
+    display: flex;
+    align-items: center;
+}
+
+.brand-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #0b3f78;
+}
+
+.brand-sub {
+    font-size: 0.75rem;
+}
+
+/* Links y botones */
+a {
+    color: var(--primary-blue);
+}
+
+.btn-primary {
+    color: #fff;
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue-dark);
+}
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+    color: #fff;
+    background-color: var(--primary-blue);
+    border-color: var(--primary-blue-dark);
+}
+
+/* Bordes y sombras */
+.border-top {
+    border-top: 1px solid #e5e5e5;
+}
+
+.border-bottom {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow, .shadow-sm {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+/* Hero */
+.hero {
+    background-color: #ffffff;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+/* About / Successes */
+.about-us .card, .successes .card {
+    border-radius: 12px;
+}
+
+/* List group (módulos) */
+.list-group-item {
+    cursor: pointer;
+}
+
+    .list-group-item:hover {
+        background-color: rgba(27,110,194,0.06);
+    }
+
+/* Footer: evitar overlay y hacerlo responsivo */
+.footer {
+    width: 100%;
+    background: #fff;
+    color: #495057;
+}
+
+/* Formularios */
+.form-label {
+    font-weight: 600;
+}
+
+input[type="text"], input[type="email"], textarea {
+    border-radius: 8px;
+}
+
+/* Tipografías y espaciado */
+body {
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #212529;
+    background-color: #fff; /* blanco predominante */
+}
+
+h1, h2, h3, h4 {
+    color: #0b3f78;
+}
+
+/* Enlaces tenues en footer */
+.link-muted {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+    .link-muted:hover {
+        color: var(--primary-blue);
+    }
+
+/* Ajustes móviles */
+@media (max-width: 767.98px) {
+    .brand-sub {
+        display: none;
+    }
+
+    .hero .display-5 {
+        font-size: 1.6rem;
+    }
+}

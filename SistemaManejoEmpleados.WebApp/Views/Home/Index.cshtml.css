@@ -1,0 +1,164 @@
+﻿/* ========================================================= */
+/* ANIMACIONES Y EFECTOS                                     */
+/* ========================================================= */
+
+/* Fade-in suave */
+.fade-in {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero SVG animación flotante */
+.floating {
+    animation: floatAnimation 4s ease-in-out infinite;
+}
+
+@keyframes floatAnimation {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Fade + slide suave del carousel */
+.carousel-item {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+    .carousel-item.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+/* ========================================================= */
+/* TARJETAS Y HOVERS                                         */
+/* ========================================================= */
+
+/* Hover genérico */
+.hover-card {
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+    }
+
+/* Card de Casos de Éxito: gradient premium */
+.success-card {
+    max-width: 600px;
+    border-radius: 16px;
+    background: linear-gradient( 135deg, #ffffff 0%, #f3f7ff 40%, #e6efff 100% );
+    border: 1px solid rgba(0, 68, 255, 0.12);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    transition: transform .3s ease, box-shadow .3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+    /* Glow decorativo superior – elegante */
+    .success-card::before {
+        content: "";
+        position: absolute;
+        width: 160px;
+        height: 160px;
+        top: -40px;
+        right: -40px;
+        background: rgba(0, 100, 255, 0.12);
+        filter: blur(70px);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+
+    .success-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 28px rgba(0,0,0,0.10);
+    }
+
+/* ========================================================= */
+/* IMÁGENES HERO / SVG                                       */
+/* ========================================================= */
+
+.hero-img {
+    max-height: 380px;
+}
+
+.modules-svg {
+    max-width: 85%;
+    opacity: 0.95;
+}
+
+/* ========================================================= */
+/* LIST GROUP (Panel UX u otros)                             */
+/* ========================================================= */
+
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #eaeaea;
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}
+
+    .list-group-item:last-child {
+        border-bottom: none;
+    }
+
+    .list-group-item:hover {
+        background: #f8f9fa;
+        transition: background .2s ease;
+    }
+
+/* ========================================================= */
+/* SECCIÓN DE CASOS DE ÉXITO                                 */
+/* ========================================================= */
+
+/* Sección completamente blanca */
+.successes-section {
+    background: #ffffff !important;
+}
+
+.successes-section .col-md-7 {
+    padding-left: 30px; /* mueve el carousel un poco hacia la derecha */
+}
+
+
+/* Fijar altura del carousel para evitar saltos */
+.fixed-carousel {
+    min-height: 230px;
+    display: flex;
+    align-items: center;
+}
+
+/* Indicadores modernos */
+.carousel-indicators [data-bs-target] {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(0,0,0,0.25);
+    transition: background .3s ease;
+}
+
+.carousel-indicators .active {
+    background-color: #0d6efd;
+}

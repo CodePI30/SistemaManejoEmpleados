@@ -1,0 +1,99 @@
+﻿/* empleados.css — Corporate Pro palette */
+:root {
+    --cp-blue: #0a2a43;
+    --cp-silver: #e2e8f0;
+    --cp-dark: #1a1a1a;
+    --cp-muted: #6b7280;
+    --card-radius: 10px;
+}
+
+/* Container & card */
+.card {
+    border-radius: var(--card-radius);
+    border: 1px solid rgba(10,42,67,0.06);
+}
+
+body {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    color: var(--cp-dark);
+}
+
+/* Headings & brand */
+.text-primary {
+    color: var(--cp-blue) !important;
+}
+
+/* Table */
+.table thead {
+    background: linear-gradient(90deg, rgba(10,42,67,0.03), rgba(10,42,67,0.02));
+}
+
+.table-hover tbody tr:hover {
+    background: rgba(10,42,67,0.025);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(180deg, var(--cp-blue), #083047);
+    border: none;
+    box-shadow: 0 6px 18px rgba(10,42,67,0.08);
+    border-radius: 8px;
+}
+
+.btn-outline-secondary {
+    border-radius: 8px;
+}
+
+.btn-outline-primary {
+    border-radius: 8px;
+}
+
+/* Action buttons */
+.action-btn {
+    border-radius: 8px;
+    padding: 6px 9px;
+    color: var(--cp-blue);
+    border: 1px solid rgba(10,42,67,0.08);
+    background: transparent;
+}
+
+    .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(10,42,67,0.04);
+    }
+
+/* Badges */
+.badge {
+    font-weight: 600;
+    padding: 0.45em 0.6em;
+    border-radius: 8px;
+}
+
+/* Form */
+.form-label {
+    font-weight: 700;
+    color: var(--cp-dark);
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid rgba(10,42,67,0.08);
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(10,42,67,0.03);
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1rem !important;
+    }
+}
+
+/* Small UI niceties */
+.table td, .table th {
+    vertical-align: middle;
+}
