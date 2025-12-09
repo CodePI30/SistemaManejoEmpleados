@@ -2,6 +2,7 @@
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.OpenApi.Models;
 using SistemaManejoEmpleados.Application.Contracts;
 using SistemaManejoEmpleados.Application.Services;
 using SistemaManejoEmpleados.Domain.Contracts;
@@ -9,6 +10,7 @@ using SistemaManejoEmpleados.Domain.FluentDataValidator;
 using SistemaManejoEmpleados.Repository.AuthenticationService;
 using SistemaManejoEmpleados.Repository.DataActions;
 using SistemaManejoEmpleados.Repository.DependencyInjectionRepository;
+using System.Reflection;
 
 namespace SistemaManejoEmpleados.Api
 {
@@ -56,7 +58,45 @@ namespace SistemaManejoEmpleados.Api
 
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+
+            builder.Services.AddSwaggerGen(c =>
+            {
+                c.SwaggerDoc("v1", new OpenApiInfo
+                {
+                    Title = "Mi API",
+                    Version = "v1"
+                });
+
+                c.AddSecurityDefinition("Authorization", new OpenApiSecurityScheme
+                {
+                    Description = "Ingrese el token que le otorgo el endpoint /api/Auth/login",
+                    Name = "Authorization",
+                    In = ParameterLocation.Header,
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "bearer",
+                    BearerFormat = "JWT"
+                });
+
+                c.AddSecurityRequirement(new OpenApiSecurityRequirement
+                {
+                    {
+                        new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Type = ReferenceType.SecurityScheme,
+                                Id = "Authorization"
+                            }
+                        },
+                        Array.Empty<string>()
+                    }
+                });
+
+                var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+                var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+                c.IncludeXmlComments(xmlPath, includeControllerXmlComments: true);
+            });
+
 
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(options =>

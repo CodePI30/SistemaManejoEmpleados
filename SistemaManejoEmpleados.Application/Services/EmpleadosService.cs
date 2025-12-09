@@ -75,6 +75,8 @@ namespace SistemaManejoEmpleados.Application.Services
                     throw new ExceptionManager("El salario no coincide con el rango salarial permitido en el cargo");
                 }
 
+                emp.FechaModificacion = DateTime.Now;
+
                 return await empleadosData.Update(emp);
             }
             catch (Exception ex) when (!(ex is ExceptionManager))
